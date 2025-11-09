@@ -18,7 +18,12 @@ app = FastAPI(title="Area Social API", version="1.0.0")
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, specify allowed origins
+    allow_origins=[
+        "https://ourarea.vercel.app",
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "*"  # Remove in production
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
